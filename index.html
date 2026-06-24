@@ -1,58 +1,565 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyLinks - Yeferson Chunga Fiestas</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeferson Chunga — Dev en construcción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #4E6733;
+    --bg-deep: #3d521f;
+    --bg-soft: #5b7a3d;
+    --acento: #D9D2C7;
+    --acento-dim: #c3bbac;
+    --texto: #000000;
+    --shadow: 0 10px 30px -8px rgba(0,0,0,0.45);
+    --shadow-sm: 0 4px 12px -2px rgba(0,0,0,0.35);
+    --radius: 22px;
+    --ease: all 0.3s ease;
+    --font: 'Itim', cursive;
+  }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
+  *{ margin:0; padding:0; box-sizing:border-box; }
 
-    <link rel="stylesheet" href="styles.css" />
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--acento);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* textura de fondo: puntos sutiles tipo papel cuadriculado de cuaderno de código */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image: radial-gradient(circle, rgba(217,210,199,0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ===== LAYOUT GENERAL ===== */
+  .layout{
+    display:flex;
+    flex-direction:column;
+    gap: 36px;
+  }
+
+  /* ===== PERFIL (sticky en desktop) ===== */
+  .perfil{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap: 18px;
+    position:relative;
+  }
+
+  .avatar-zone{
+    position:relative;
+    width: 168px;
+    height: 168px;
+  }
+
+  .blob{
+    position:absolute;
+    inset:-26px;
+    z-index:0;
+    opacity:.55;
+    animation: float 7s ease-in-out infinite;
+  }
+
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-6px) rotate(4deg); }
+  }
+
+  .avatar{
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background: linear-gradient(155deg, var(--acento) 0%, var(--acento-dim) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--bg-deep);
+  }
+
+  .avatar span{
+    font-size: 3.6rem;
+    color: var(--texto);
+    letter-spacing: 2px;
+  }
+
+  .badge-disponible{
+    position:absolute;
+    bottom: -6px;
+    right: -10px;
+    background: var(--acento);
+    color: var(--texto);
+    font-size: 0.72rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-6deg);
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    white-space:nowrap;
+  }
+
+  .badge-disponible::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:#3ecf63;
+    box-shadow: 0 0 0 0 rgba(62,207,99,.6);
+    animation: ping 1.8s infinite;
+  }
+
+  @keyframes ping{
+    0%{ box-shadow: 0 0 0 0 rgba(62,207,99,.55); }
+    70%{ box-shadow: 0 0 0 6px rgba(62,207,99,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(62,207,99,0); }
+  }
+
+  .nombre-card{
+    background: var(--acento);
+    color: var(--texto);
+    padding: 12px 26px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-1.2deg);
+    transition: var(--ease);
+  }
+  .nombre-card:hover{ transform: rotate(0deg) scale(1.02); }
+
+  .nombre-card h1{
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    font-weight:400;
+  }
+
+  .rol-typed{
+    font-size: 0.95rem;
+    min-height: 1.4em;
+    color: var(--acento);
+    opacity:.92;
+  }
+  .rol-typed .cursor{
+    display:inline-block;
+    width:2px;
+    background: var(--acento);
+    margin-left:2px;
+    animation: blink 0.9s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .bio-card{
+    background: var(--acento);
+    color: var(--texto);
+    padding: 18px 22px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    max-width: 360px;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    transform: rotate(0.8deg);
+    transition: var(--ease);
+  }
+  .bio-card:hover{ transform: rotate(0deg); }
+
+  /* ===== CONTENIDO ===== */
+  .contenido{
+    display:flex;
+    flex-direction:column;
+    gap: 26px;
+  }
+
+  .seccion-titulo{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    font-size: 1.05rem;
+    color: var(--acento);
+    opacity:.85;
+  }
+  .seccion-titulo .linea{
+    flex:1;
+    height:1px;
+    background: linear-gradient(90deg, var(--acento) 0%, transparent 100%);
+    opacity:.4;
+  }
+
+  /* ===== ENLACES ===== */
+  .links-grid{
+    display:flex;
+    flex-direction:column;
+    gap: 16px;
+  }
+
+  .link-btn{
+    --offset: 0px;
+    --color: var(--bg-deep);
+    --color2: var(--acento);
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    background-color: var(--acento);
+    color: var(--texto);
+    text-decoration:none;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.4s ease;
+    transform: translateX(var(--offset));
+    position:relative;
+    overflow:hidden;
+    z-index:1;
+  }
+
+  /* relleno diagonal animado, estilo Uiverse adaptado a la paleta */
+  .link-btn::after,
+  .link-btn::before{
+    content:"";
+    display:block;
+    height:100%;
+    width:100%;
+    transform: skew(90deg) translate(-50%, -50%);
+    position:absolute;
+    inset:50%;
+    left:25%;
+    z-index:-1;
+    transition: 0.5s ease-out;
+    background-color: var(--color);
+  }
+  .link-btn::before{
+    top:-50%;
+    left:-25%;
+    transform: skew(90deg) rotate(180deg) translate(-50%, -50%);
+  }
+  .link-btn:hover::before{
+    transform: skew(45deg) rotate(180deg) translate(-50%, -50%);
+  }
+  .link-btn:hover::after{
+    transform: skew(45deg) translate(-50%, -50%);
+  }
+
+  .link-btn:nth-child(odd){ --offset: 0px; }
+  .link-btn:nth-child(even){ --offset: 18px; }
+
+  .link-btn .icono{
+    width: 30px;
+    height: 30px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: inherit;
+  }
+  .link-btn .icono svg{ width:100%; height:100%; fill: currentColor; transition: fill 0.4s ease; }
+
+  .link-btn .label{
+    flex:1;
+  }
+  .link-btn .label small{
+    display:block;
+    font-size: 0.72rem;
+    opacity:.7;
+    font-weight:400;
+  }
+
+  .link-btn .flecha{
+    opacity:0;
+    transform: translateX(-6px);
+    transition: var(--ease);
+  }
+
+  .link-btn:hover{
+    color: var(--color2);
+    transform: translateX(var(--offset)) translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .link-btn:hover .flecha{
+    opacity:1;
+    transform: translateX(0);
+  }
+  .link-btn:active{
+    filter: brightness(0.85);
+    transform: translateX(var(--offset)) translateY(0) scale(0.98);
+  }
+
+  /* ===== HABILIDADES ===== */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .skill-card{
+    background: var(--acento);
+    color: var(--texto);
+    border-radius: 10px;
+    padding: 8px 12px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--ease);
+    transform: rotate(0deg);
+  }
+  .skill-card:nth-child(1){ transform: rotate(-1.5deg) translateY(2px); }
+  .skill-card:nth-child(2){ transform: rotate(1.2deg); }
+  .skill-card:nth-child(3){ transform: rotate(1deg); }
+  .skill-card:nth-child(4){ transform: rotate(-1deg) translateY(4px); }
+  .skill-card:nth-child(5){ transform: rotate(0.6deg); grid-column: span 2; }
+
+  .skill-card:hover{
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .skill-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:5px;
+    font-size: 0.78rem;
+  }
+  .skill-top .tag{
+    font-family: monospace, var(--font);
+    font-size: 0.6rem;
+    opacity:.55;
+  }
+
+  .barra{
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.12);
+    overflow:hidden;
+  }
+  .barra-fill{
+    height:100%;
+    border-radius:999px;
+    background: var(--bg-deep);
+    width: 0%;
+    transition: width 1.1s ease;
+  }
+
+  footer{
+    text-align:center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    opacity:.55;
+  }
+
+  /* ===== DESKTOP ===== */
+  @media (min-width: 860px){
+    .wrap{
+      padding: 32px 20px 28px;
+    }
+    .layout{
+      flex-direction: row;
+      align-items: flex-start;
+      align-content: start;
+      gap: 60px;
+    }
+    .perfil{
+      flex: 0 0 320px;
+      position: sticky;
+      top: 28px;
+      align-self: flex-start;
+      align-items:flex-start;
+      text-align:left;
+    }
+    .avatar-zone{ align-self:center; }
+    .contenido{
+      flex:1;
+      gap: 22px;
+    }
+    .links-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: start;
+      gap: 18px;
+    }
+    .skills-grid{
+      align-content: start;
+    }
+    .link-btn:nth-child(odd){ --offset: 0px; }
+    .link-btn:nth-child(even){ --offset: 26px; }
+    .link-btn.email, .link-btn.facebook { margin-top: 14px; }
+    footer{ margin-top: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
-
 <body>
 
-    <main class="card">
+<div class="wrap">
+  <div class="layout">
 
-        <!-- FOTO DE PERFIL -->
-        <!-- Cambia "Tu Nombre" en el atributo alt -->
-        <img class="avatar" src="WhatsApp Image 2026-05-23 at 8.33.10 PM.jpeg" alt="Foto de Tu Nombre" width="100"
-        height="100" />
+    <!-- PERFIL -->
+    <section class="perfil">
+      <div class="avatar-zone">
+        <svg class="blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#D9D2C7" opacity="0.4" d="M48,-58.6C61.9,-49.3,72.6,-33.6,75.8,-16.4C79,0.8,74.7,19.5,64.6,34.6C54.6,49.7,38.7,61.2,21,66.4C3.4,71.6,-16,70.5,-32.9,62.6C-49.8,54.7,-64.2,40,-70.1,22.3C-76,4.6,-73.5,-16.1,-63.6,-32.1C-53.7,-48.1,-36.5,-59.4,-18.7,-66.6C-0.9,-73.8,17.3,-76.9,33.2,-71C49.1,-65.1,57.7,-50.2,48,-58.6Z" transform="translate(100 100)"/>
+        </svg>
+        <div class="avatar">
+            <img src="WhatsApp Image 2026-05-23 at 8.33.10 PM.jpeg" alt="Avatar de Yeferson Chunga" style="width: 100%; height: 100%; border-radius: 50%;">
+        </div>
+        <div class="badge-disponible">Disponible</div>
+      </div>
 
-        <!-- NOMBRE Y BIO -->
-        <!-- Reemplaza el texto con tu información -->
-        <h1 class="name">Yeferson Chunga Fiestas</h1>
-        <p class="bio">Me gusta jugar call of duty warzone.</p>
+      <div class="nombre-card">
+        <h1>Yeferson Chunga</h1>
+      </div>
 
+      <p class="rol-typed" id="rolTyped"></p>
 
-        <!-- ENLACES -->
-        <!-- Cambia el href y el texto de cada enlace -->
-        <!-- Puedes agregar o quitar enlaces según necesites como FACEBOOK,WHATTSAP,etc cualquier medio de contacto -->
-        <nav class="links">
+      <div class="bio-card">
+        Estudiante de ingeniería de software, construyendo proyectos reales mientras aprende. Curioso, constante y enfocado en convertirse en uno de los mejores en lo que hace.
+      </div>
+    </section>
 
-            <a href="https://github.com/yefersonchunga-alt
-            " class="link" target="_blank">
-                GitHub
-            </a>
+    <!-- CONTENIDO -->
+    <section class="contenido">
 
-            <a href="mailto:yefersonchunga@gmail.com" class="link">
-                Emails
-            </a>
-            <a href="https://www.facebook.com/yeferson.andres.56679/?locale=es_LA" class="link" target="_blank">
-                Facebook
-            </a>
+      <div>
+        <p class="seccion-titulo">Encuéntrame en <span class="linea"></span></p>
+        <div class="links-grid">
 
+          <a class="link-btn linkedin" href="https://www.linkedin.com/in/yeferson-chunga-893430282/" target="_blank" rel="noopener">
+            <span class="icono">
+              <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+            </span>
+            <span class="label">LinkedIn<small>Trayectoria profesional</small></span>
+            <span class="flecha">→</span>
+          </a>
 
+          <a class="link-btn github" href="https://github.com/yefersonchunga-alt" target="_blank" rel="noopener">
+            <span class="icono">
+              <svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.2.8 2.4v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 0Z"/></svg>
+            </span>
+            <span class="label">GitHub<small>Código y proyectos</small></span>
+            <span class="flecha">→</span>
+          </a>
 
-        </nav>
+          <a class="link-btn facebook" href="https://www.facebook.com/yeferson.andres.56679/?locale=es_LA" target="_blank" rel="noopener">
+            <span class="icono">
+              <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.16 8.44 9.94v-7.03H7.9v-2.91h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.78 8.44-4.94 8.44-9.94Z"/></svg>
+            </span>
+            <span class="label">Facebook<small>Conecta conmigo</small></span>
+            <span class="flecha">→</span>
+          </a>
 
-    </main>
+          <a class="link-btn email" href="mailto:yefersonchunga@gmail.com">
+            <span class="icono">
+              <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm17.4 2.3-7.9 6.1a1 1 0 0 1-1.2 0L3.4 7.3 12 13.1l8.4-5.8Z"/></svg>
+            </span>
+            <span class="label">Email<small>Escríbeme directo</small></span>
+            <span class="flecha">→</span>
+          </a>
+
+        </div>
+      </div>
+
+      <div>
+        <p class="seccion-titulo">Lo que domino <span class="linea"></span></p>
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <div class="skill-top"><span>HTML &amp; CSS</span><span class="tag">core</span></div>
+            <div class="barra"><div class="barra-fill" data-nivel="92"></div></div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top"><span>JavaScript</span><span class="tag">core</span></div>
+            <div class="barra"><div class="barra-fill" data-nivel="80"></div></div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top"><span>Git &amp; GitHub</span><span class="tag">flujo</span></div>
+            <div class="barra"><div class="barra-fill" data-nivel="75"></div></div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top"><span>Resolución de problemas</span><span class="tag">soft</span></div>
+            <div class="barra"><div class="barra-fill" data-nivel="88"></div></div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-top"><span>Aprendizaje constante</span><span class="tag">mentalidad</span></div>
+            <div class="barra"><div class="barra-fill" data-nivel="97"></div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer>Hecho con foco y bastante café — © 2026 Yeferson Chunga</footer>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  // Typing effect para el rol
+  const frases = [
+    "Estudiante de software",
+    "Construyendo en público",
+    "En camino de ser el mejor"
+  ];
+  const el = document.getElementById('rolTyped');
+  let fi = 0, ci = 0, borrando = false;
+
+  function tick(){
+    const frase = frases[fi];
+    if(!borrando){
+      ci++;
+      el.innerHTML = frase.slice(0, ci) + '<span class="cursor">&nbsp;</span>';
+      if(ci === frase.length){ borrando = true; setTimeout(tick, 1400); return; }
+    } else {
+      ci--;
+      el.innerHTML = frase.slice(0, ci) + '<span class="cursor">&nbsp;</span>';
+      if(ci === 0){ borrando = false; fi = (fi + 1) % frases.length; }
+    }
+    setTimeout(tick, borrando ? 35 : 65);
+  }
+  tick();
+
+  // Animar barras de habilidades al entrar en viewport
+  const barras = document.querySelectorAll('.barra-fill');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const nivel = entry.target.getAttribute('data-nivel');
+        entry.target.style.width = nivel + '%';
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  barras.forEach(b => obs.observe(b));
+</script>
 
 </body>
-
 </html>
